@@ -36,6 +36,18 @@ export const Header = () => {
                 Практика 5
             </button>
         </Link>
+
+        <Link to="/Practice5" className={styles.HeaderLink}>
+            <button className={styles.HeaderButton}>
+                Практика 6
+            </button>
+        </Link>
+
+        <Link to="/Practice7" className={styles.HeaderLink}>
+            <button className={styles.HeaderButton}>
+                Практика 7
+            </button>
+        </Link>
  
     </div>
     )
