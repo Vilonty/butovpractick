@@ -5,6 +5,7 @@ const HeroStats = ({ hero }) => {
   return (
     <div className={styles.heroStats}>
       <h2>Герой</h2>
+      <div>🏆 Уровень: {hero.level}</div>
       <div>❤️ Здоровье: {hero.health}</div>
       <div>⚡ Энергия: {hero.energy}/10</div>
       <div>💪 Сила: {hero.strength}</div>

@@ -181,7 +181,9 @@ html, body {
   padding: 10px;
   border-radius: 5px;
   margin-top: 10px;
+  margin-left: 10px;
 }
+
 
 .lightTheme .message {
   background-color: #e8f4fd;

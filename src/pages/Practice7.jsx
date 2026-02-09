@@ -8,11 +8,21 @@ import Shop from '../components/Practice7/Shop';
 
 export const Practice7 = (props) => {
   const initialHero = {
+    level: 1,
     strength: 0,
     energy: 10,
     powerPerClick: 1,
     health: 30
   };
+
+  
+
+  
+
+  const [hero, setHero] = useState(() => {
+    const savedHero = localStorage.getItem('clickHero_hero');
+    return savedHero ? JSON.parse(savedHero) : initialHero;
+  });
 
   const initialEnemies = [
     { health: 20, damage: 1 },  
@@ -20,11 +30,6 @@ export const Practice7 = (props) => {
     { health: 30, damage: 3 }, 
     { health: 50, damage: 4 }  
   ];
-
-  const [hero, setHero] = useState(() => {
-    const savedHero = localStorage.getItem('clickHero_hero');
-    return savedHero ? JSON.parse(savedHero) : initialHero;
-  });
   
   const [enemies, setEnemies] = useState(() => {
     const savedEnemies = localStorage.getItem('clickHero_enemies');
@@ -41,13 +46,13 @@ export const Practice7 = (props) => {
   const [shopMessage, setShopMessage] = useState('');
   const [isDarkTheme, setIsDarkTheme] = useState(false);
 
-  const currentEnemy = enemies[currentEnemyIndex];
+  let currentEnemy = enemies[currentEnemyIndex];
   const enemyNames = ['🐺 Волк', '💀 Скелет', '👹 Гоблин', '🐉 Дракон'];
 
   const improvements = [
-    { id: 1, name: 'Меч', cost: 10, bonus: 1, icon: '🗡️' },
-    { id: 2, name: 'Топор', cost: 25, bonus: 3, icon: '🪓' },
-    { id: 3, name: 'Артефакт', cost: 50, bonus: 5, icon: '💎' }
+    { id: 1, name: 'Меч', cost: 10*hero.level, bonus: 1, icon: '🗡️' },
+    { id: 2, name: 'Топор', cost: 25*hero.level, bonus: 3, icon: '🪓' },
+    { id: 3, name: 'Артефакт', cost: 50*hero.level, bonus: 5, icon: '💎' }
   ];
 
   useEffect(() => {
@@ -60,8 +65,19 @@ export const Practice7 = (props) => {
     if (isGameOver) return;
 
     const interval = setInterval(() => {
+       
       if (hero.energy > 0 && currentEnemy.health > 0) {
-        const newHeroHealth = hero.health - currentEnemy.damage;
+        let newHeroHealth;
+        if (Math.random() < 0.1) { 
+          newHeroHealth = hero.health - (currentEnemy.damage + 2);
+          console.log('крит');
+        }
+        else{
+          newHeroHealth = hero.health - currentEnemy.damage;
+          console.log('не крит');
+        
+        };
+        
         
         setHero(prev => ({
           ...prev,
@@ -86,7 +102,9 @@ export const Practice7 = (props) => {
       if (currentEnemyIndex < enemies.length - 1) {
         setTimeout(() => {
           setCurrentEnemyIndex(currentEnemyIndex + 1);
+          hero.level += 1;
           setGameMessage(`Вы победили ${enemyNames[currentEnemyIndex]}! Появляется ${enemyNames[currentEnemyIndex + 1]}!`);
+          
         }, 1000);
       } else {
         setIsGameOver(true);
@@ -122,7 +140,16 @@ export const Practice7 = (props) => {
     }));
 
     if (newEnemyHealth > 0) {
-      const newHeroHealth = hero.health - currentEnemy.damage;
+      
+      let newHeroHealth;
+      if (Math.random() < 0.1) { 
+        newHeroHealth = hero.health - (currentEnemy.damage + 2);
+      }
+      else{
+        newHeroHealth = hero.health - currentEnemy.damage;
+      };
+  
+      
       setHero(prev => ({ ...prev, health: newHeroHealth }));
 
       if (newHeroHealth <= 0) {
@@ -239,7 +266,7 @@ export const Practice7 = (props) => {
             />
             
             <div className={styles.rules}>
-              <h3>📋 Враги (по порядку):</h3>
+              <h3>📋 Враги:</h3>
               <ol>
                 <li><strong>🐺 Волк</strong> - 20 HP, 1 урон</li>
                 <li><strong>💀 Скелет</strong> - 25 HP, 2 урона</li>

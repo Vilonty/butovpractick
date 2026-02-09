@@ -9,6 +9,7 @@ const Controls = ({
   message 
 }) => {
   return (
+    <div>
     <div className={styles.controls}>
       <button 
         onClick={onAttack}
@@ -24,13 +25,18 @@ const Controls = ({
       >
         Отдохнуть 😴
       </button>
+    </div>
+    <div>
       {energy === 0 && !isGameOver && (
         <div className={styles.message}>Нет энергии. Нужно отдохнуть</div>
+
       )}
       {message && (
         <div className={styles.message}>{message}</div>
       )}
     </div>
+    </div>
+    
   );
 };
 
