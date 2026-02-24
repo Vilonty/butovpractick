@@ -1,0 +1,36 @@
+.stats {
+  background-color: #f0f0f0;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+}
+
+.statValue {
+  font-weight: bold;
+  color: #2e7d32;
+  font-size: 24px;
+}
+
+.speedSelect {
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #4caf50;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.speedSelect:hover {
+  background-color: #e8f5e9;
+}

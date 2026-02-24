@@ -1,8 +1,6 @@
 import styles from './css/appStyle.module.css';
 import React from 'react';
 import { BrowserRouter as Router } from 'react-router-dom';
-import { Provider } from 'react-redux';
-import { store } from './redux/store';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import Routes from './Routes';
@@ -21,13 +19,11 @@ const queryClient = new QueryClient({
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <Provider store={store}>
         <div className={styles.App}>
           <Router>
             <Routes />
           </Router>
         </div>
-      </Provider>
       <ReactQueryDevtools initialIsOpen={false} />
     </QueryClientProvider>
   );
